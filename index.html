@@ -17,6 +17,7 @@
 :root[data-theme="dark"]{--bg:#0b1120;--panel:#111827;--panel2:#0f172a;--ink:#e5e7eb;--ink2:#a3adbd;--mute:#64748b;--line:#1f2937;
   --brand-soft:#132a4d;--ok-soft:#0f2e1c;--warn-soft:#33240a;--bad-soft:#3a1212;--sh:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25)}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.65 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--brand)}
@@ -175,6 +176,11 @@ textarea.in{min-height:170px;resize:vertical;line-height:1.75}
 </div>
 <div class="toasts" id="toasts"></div>
 
+<script>
+// show any browser-side failure in the sign-in box instead of failing silently
+window.addEventListener("error", e => { const b = document.getElementById("lockErr"); if (b){ b.hidden = false; b.textContent = "خطأ في المتصفح: " + (e.message || e.type); } });
+window.addEventListener("unhandledrejection", e => { const b = document.getElementById("lockErr"); if (b){ b.hidden = false; b.textContent = "خطأ: " + ((e.reason && e.reason.message) || e.reason); } });
+</script>
 <script>
 const OWNER = "trtaher70-oss", REPO = "fb-publisher", BRANCH = "main";
 const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
