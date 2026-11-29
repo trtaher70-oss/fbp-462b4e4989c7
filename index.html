@@ -130,7 +130,7 @@ textarea.in{min-height:170px;resize:vertical;line-height:1.75}
 
   <main class="wrap">
     <section class="view on" id="v-compose">
-      <h1>منشور جديد</h1><p class="sub">نص، أو نص مع صور، أو نص مع فيديو — يُنشر على صفحتك في فيسبوك.</p>
+      <h1>منشور جديد</h1><p class="sub">نص، أو نص مع صور، أو نص مع فيديو — على صفحتك أو حسابك أو مجموعاتك في فيسبوك.</p>
       <div class="grid">
         <div class="card">
           <div class="fld"><label>أين يُنشر؟</label><div class="chips" id="chips"><span class="spin"></span></div></div>
@@ -149,7 +149,7 @@ textarea.in{min-height:170px;resize:vertical;line-height:1.75}
         </div>
         <div><div class="card">
           <h3><i data-i="eye"></i>معاينة</h3><p class="desc">شكل تقريبي للمنشور.</p>
-          <div class="fb"><div class="hd"><div class="av" data-i="flag"></div><div><b id="pvName">اختر الصفحة</b><small id="pvWhen">الآن · 🌐</small></div></div>
+          <div class="fb"><div class="hd"><div class="av" data-i="flag"></div><div><b id="pvName">اختر مكان النشر</b><small id="pvWhen">الآن · 🌐</small></div></div>
             <div class="tx ph" id="pvText">سيظهر نص منشورك هنا...</div><div class="md" id="pvMed"></div>
             <div class="bar"><span>👍 أعجبني</span><span>💬 تعليق</span><span>↗ مشاركة</span></div></div>
         </div></div>
@@ -163,7 +163,7 @@ textarea.in{min-height:170px;resize:vertical;line-height:1.75}
     </section>
 
     <section class="view" id="v-share">
-      <h1>المشاركة</h1><p class="sub">من يملك هذا الرابط يستطيع النشر على الصفحة — أعطه لمن تثق به فقط.</p>
+      <h1>المشاركة</h1><p class="sub">من يملك هذا الرابط يستطيع النشر على كل الأماكن هنا (الصفحة والحساب والمجموعات) — أعطه لمن تثق به فقط.</p>
       <div class="card" style="max-width:720px">
         <h3><i data-i="link"></i>رابط الدخول</h3><p class="desc">اضغط على الرابط لإظهاره.</p>
         <div class="linkbox" id="linkBox"></div>
@@ -195,7 +195,7 @@ alert:'<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17
 refresh:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
 copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',power:'<path d="M18.4 6.6a9 9 0 1 1-12.8 0"/><path d="M12 2v10"/>',
 clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
-video:'<rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3"/>',text:'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',ext:'<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'};
+video:'<rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3"/>',text:'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',users:'<circle cx="9" cy="8" r="4"/><path d="M1 21a8 8 0 0 1 16 0"/><path d="M17 4a4 4 0 0 1 0 8M23 21a8 8 0 0 0-5-7.4"/>',ext:'<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'};
 const icon = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||""}</svg>`;
 document.querySelectorAll("[data-i]").forEach(el => { el.innerHTML = icon(el.dataset.i); });
 const $ = id => document.getElementById(id);
@@ -256,13 +256,22 @@ setTheme(store.get("fbp_theme") || (matchMedia("(prefers-color-scheme: dark)").m
 async function boot(){
   $("by").value = store.get("fbp_by") || "";
   try{ CONF = JSON.parse(await gh(`/contents/cloud/config.json?ref=${BRANCH}`, {raw:true})); }catch(e){ CONF = {targets:[]}; }
-  const pages = CONF.targets.filter(t => t.type === "page");
-  $("chips").innerHTML = pages.length ? pages.map((t, i) => `<label class="chip ${pages.length===1?"on":""}" data-n="${esc(t.name)}"><span class="ck">${icon("check")}</span>${icon("flag")}<b>${esc(t.name)}</b></label>`).join("")
-    : `<div class="note warn">${icon("alert")}<div>لا توجد صفحات مربوطة بعد. اطلب من صاحب النظام ربط الصفحة.</div></div>`;
-  $("chips").querySelectorAll(".chip").forEach(c => c.onclick = e => { e.preventDefault(); c.classList.toggle("on"); preview(); });
+  const tg = CONF.targets.filter(t => TICON[t.type]);
+  $("chips").innerHTML = tg.length ? tg.map(t => `<label class="chip ${tg.length===1?"on":""}" data-n="${esc(t.name)}" data-t="${t.type}" title="${TYPE[t.type]}"><span class="ck">${icon("check")}</span>${icon(TICON[t.type])}<b>${esc(t.name)}</b></label>`).join("")
+    : `<div class="note warn">${icon("alert")}<div>لا توجد أماكن نشر بعد. اطلب من صاحب النظام ربط الصفحة أو رفع المجموعات من البرنامج.</div></div>`;
+  $("chips").querySelectorAll(".chip").forEach(c => c.onclick = e => { e.preventDefault(); c.classList.toggle("on"); whenHint(); preview(); });
   preview();
 }
+const TYPE = {page:"صفحة", profile:"حساب شخصي", group:"مجموعة"}, TICON = {page:"flag", profile:"user", group:"users"};
 const selected = () => [...document.querySelectorAll("#chips .chip.on")].map(c => c.dataset.n);
+const selTypes = () => new Set([...document.querySelectorAll("#chips .chip.on")].map(c => c.dataset.t));
+function whenHint(){
+  if (when !== "later") return $("whenHint").textContent = "";
+  const ty = selTypes(), parts = [];
+  if (ty.has("page")) parts.push("الصفحة: تحفظه فيسبوك وتنشره في موعده (من ١٥ دقيقة حتى ٢٩ يوماً).");
+  if (ty.has("group") || ty.has("profile")) parts.push("الحساب والمجموعات: ينشره الخادم خلال ١٠–٢٠ دقيقة تقريباً من الموعد (حتى ٦٠ يوماً).");
+  $("whenHint").textContent = (parts.join(" ") || "اختر مكان النشر.") + " لا يلزم بقاء أي جهاز شغّالاً.";
+}
 $("text").oninput = () => { $("count").textContent = $("text").value.length.toLocaleString("ar") + " حرف"; preview(); store.set("fbp_draft", $("text").value); };
 $("by").onchange = () => store.set("fbp_by", $("by").value.trim());
 function addFiles(list){
@@ -290,14 +299,14 @@ $("whenSeg").querySelectorAll("button").forEach(b => b.onclick = () => {
   $("at").hidden = when !== "later";
   if (when === "later" && !$("at").value){ const d = new Date(Date.now() + 3600e3); d.setSeconds(0, 0); $("at").value = new Date(d - d.getTimezoneOffset()*6e4).toISOString().slice(0, 16); }
   $("go").querySelector("span").textContent = when === "later" ? "جدولة" : "نشر الآن";
-  $("whenHint").textContent = when === "later" ? "تحفظه فيسبوك وتنشره في موعده — من ١٥ دقيقة حتى ٢٩ يوماً. لا يلزم بقاء أي جهاز شغّالاً." : "";
+  whenHint();
   preview();
 });
 $("at").oninput = preview;
 let mediaKey = "";
 function preview(){
   const sel = selected();
-  $("pvName").textContent = sel.length ? sel[0] + (sel.length > 1 ? ` (+${sel.length-1})` : "") : "اختر الصفحة";
+  $("pvName").textContent = sel.length ? sel[0] + (sel.length > 1 ? ` (+${sel.length-1})` : "") : "اختر مكان النشر";
   $("pvWhen").textContent = (when === "later" && $("at").value ? fmt($("at").value) : "الآن") + " · 🌐";
   const t = $("text").value; $("pvText").textContent = t || "سيظهر نص منشورك هنا..."; $("pvText").classList.toggle("ph", !t);
   const k = files.map(f => f._url).join("|"); if (k === mediaKey) return; mediaKey = k;
@@ -310,12 +319,13 @@ function steps(list){ $("steps").innerHTML = list.map(s => `<div class="st ${s[0
 
 $("go").onclick = async () => {
   const targets = selected(), text = $("text").value.trim();
-  if (!targets.length) return toast("اختر الصفحة", "bad");
+  if (!targets.length) return toast("اختر مكان النشر", "bad");
   if (!text && !files.length) return toast("اكتب نصاً أو أرفق صورة أو فيديو", "bad");
   let at = "";
   if (when === "later"){
-    const d = new Date($("at").value), mins = (d - Date.now()) / 6e4;
-    if (!(mins >= 15 && mins <= 29 * 1440)) return toast("اختر موعداً بعد ١٥ دقيقة على الأقل وخلال ٢٩ يوماً", "bad");
+    const d = new Date($("at").value), mins = (d - Date.now()) / 6e4, page = selTypes().has("page");
+    if (page && !(mins >= 15 && mins <= 29 * 1440)) return toast("جدولة الصفحة: اختر موعداً بعد ١٥ دقيقة على الأقل وخلال ٢٩ يوماً", "bad");
+    if (!page && !(mins >= 1 && mins <= 60 * 1440)) return toast("اختر موعداً في المستقبل وخلال ٦٠ يوماً", "bad");
     at = d.toISOString();
   }
   const btn = $("go"); btn.disabled = true;
@@ -348,14 +358,14 @@ $("go").onclick = async () => {
 };
 
 async function follow(id, sha){
-  steps([["ok", "وصل المنشور"], ["wait", "جارٍ النشر على فيسبوك… (عادةً أقل من دقيقة)"]]);
+  steps([["ok", "وصل المنشور"], ["wait", "جارٍ النشر على فيسبوك… (الصفحة أقل من دقيقة، الحساب والمجموعات ٢–٣ دقائق)"]]);
   const t0 = Date.now();
   while (Date.now() - t0 < 12 * 60e3){
     await new Promise(r => setTimeout(r, 6000));
     const h = await loadHistoryData().catch(() => []);
     const e = h.find(x => x.id === id);
     if (e){
-      steps(e.results.map(r => r.ok ? ["ok", esc(r.target) + ": " + (r.scheduled ? "جُدول لـ " + esc(fmt(r.scheduled)) : "تم النشر"), r.url] : ["bad", esc(r.target) + ": " + esc(r.error)]));
+      steps(e.results.map(r => r.ok ? ["ok", esc(r.target) + ": " + (r.pending ? "مجدول لـ " + esc(fmt(r.scheduled)) + " — ينشره الخادم في موعده" : r.scheduled ? "جُدول لـ " + esc(fmt(r.scheduled)) : "تم النشر" + (r.note ? " (" + esc(r.note) + ")" : "")), r.pending ? "" : r.url] : ["bad", esc(r.target) + ": " + esc(r.error)]));
       toast(e.results.every(r => r.ok) ? "تم بنجاح" : "حدثت مشكلة", e.results.every(r => r.ok) ? "ok" : "bad");
       return;
     }
@@ -375,13 +385,14 @@ async function loadHistory(){
   let pending = [], h = [];
   try{ h = await loadHistoryData(); }catch(e){}
   try{ pending = (await gh(`/contents/cloud/queue?ref=${BRANCH}`)).filter(x => x.type === "dir").map(x => x.name); }catch(e){}
-  const pend = pending.map(p => `<div class="item"><div class="ic c-amber"><span class="spin"></span></div><div class="bd"><b>قيد النشر…</b><div class="meta"><span>${esc(p)}</span></div></div></div>`).join("");
+  const known = new Set(h.map(e => e.id));
+  const pend = pending.filter(p => !known.has(p)).map(p => `<div class="item"><div class="ic c-amber"><span class="spin"></span></div><div class="bd"><b>قيد النشر…</b><div class="meta"><span>${esc(p)}</span></div></div></div>`).join("");
   $("hist").innerHTML = pend + h.slice(0, 60).map(e => {
-    const ok = e.results.every(r => r.ok), sched = e.results.some(r => r.scheduled);
+    const ok = e.results.every(r => r.ok), sched = e.results.some(r => r.scheduled || r.pending);
     return `<div class="item"><div class="ic ${ok?(sched?"c-blue":"c-green"):"c-red"}">${icon(e.kind==="video"?"video":e.kind==="image"?"image":"text")}</div>
       <div class="bd"><p style="color:var(--ink);margin:0">${esc(e.text) || "<i>بدون نص</i>"}</p>
       <div class="meta"><span>${esc(fmt(e.when))}</span>${e.by?`<span>بواسطة ${esc(e.by)}</span>`:""}${e.files.length?`<span>${e.kind==="video"?"فيديو":e.files.length+" صورة"}</span>`:""}</div>
-      <div class="res">${e.results.map(r => r.ok ? `<span class="pill ${r.scheduled?"info":"ok"}">${esc(r.target)}${r.scheduled?" · مجدول "+esc(fmt(r.scheduled)):""}</span>${r.url?`<a href="${esc(r.url)}" target="_blank" class="btn sm">${icon("ext")}فتح</a>`:""}`
+      <div class="res">${e.results.map(r => r.ok ? `<span class="pill ${r.pending?"warn":r.scheduled?"info":"ok"}">${esc(r.target)}${r.pending?" · بانتظار "+esc(fmt(r.scheduled)):r.scheduled?" · مجدول "+esc(fmt(r.scheduled)):""}${r.note?" · "+esc(r.note):""}</span>${r.url&&!r.pending?`<a href="${esc(r.url)}" target="_blank" class="btn sm">${icon("ext")}فتح</a>`:""}`
         : `<span class="pill bad">${esc(r.target)}</span><span style="color:var(--bad);font-size:13px">${esc(r.error)}</span>`).join("")}</div></div></div>`;
   }).join("") || (pend ? "" : `<div class="empty">لم يُنشر شيء بعد.</div>`);
 }
