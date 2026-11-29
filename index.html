@@ -2,7 +2,15 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ناشر">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#0f172a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>ناشر فيسبوك</title>
@@ -18,12 +26,13 @@
   --brand-soft:#132a4d;--ok-soft:#0f2e1c;--warn-soft:#33240a;--bad-soft:#3a1212;--sh:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.65 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%;background:#0f172a}
+body{margin:0;min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--ink);font:14.5px/1.65 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--brand)}
 svg{width:18px;height:18px;flex:none}
-.top{background:#0f172a;color:#fff;position:sticky;top:0;z-index:10}
-.top .in{max-width:1100px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top{background:#0f172a;color:#fff;position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top)}
+.top .hin{max-width:1100px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;margin-inline-end:auto}
 .logo .mk{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#2d8cff,#1257c9);display:grid;place-items:center}
 .logo b{display:block;line-height:1.2}.logo small{color:#94a3b8;font-size:12px}
@@ -102,7 +111,45 @@ textarea.in{min-height:170px;resize:vertical;line-height:1.75}
 .toasts{position:fixed;bottom:18px;left:18px;right:18px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;z-index:50;pointer-events:none}
 .toast{background:var(--ink);color:var(--panel);padding:11px 16px;border-radius:10px;box-shadow:0 8px 24px #0003;display:flex;gap:9px;align-items:center;max-width:420px}
 .toast.bad{background:var(--bad);color:#fff}.toast.ok{background:#14532d;color:#fff}
-@media (max-width:860px){.grid{grid-template-columns:1fr}.tab span{display:none}}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.install{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px}
+.install b{display:block}.install .x{margin-inline-start:auto;border:0;background:none;color:inherit;opacity:.6;padding:2px;cursor:pointer}
+.ios-share{display:inline-block;vertical-align:-3px}
+/* ---------- phone ---------- */
+@media (max-width:700px){
+  body{font-size:15px}
+  .in,textarea.in,select.in{font-size:16px}             /* iOS zooms into inputs under 16px */
+  .top .hin{padding-top:10px;padding-bottom:10px}
+  .logo .mk{width:32px;height:32px}.logo small{display:none}
+  .tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;gap:0;justify-content:space-around;background:var(--panel);
+    background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);
+    border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-right))}
+  .tab{flex:1;flex-direction:column;gap:2px;padding:6px 4px;border-radius:10px;color:var(--mute);font-size:11px;font-weight:600}
+  .tab svg{width:23px;height:23px}
+  .tab:hover{background:none;color:var(--mute)}.tab.act{background:none;color:var(--brand)}
+  .wrap{padding:16px max(14px,env(safe-area-inset-left)) calc(96px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-right))}
+  h1{font-size:24px}.sub{margin-bottom:14px;font-size:14px}
+  .card{padding:16px;border-radius:16px}
+  .grid{gap:14px}
+  .chip{padding:10px 13px}
+  textarea.in{min-height:150px}
+  .btn{min-height:44px}.btn.sm{min-height:36px}
+  #go{width:100%;padding:14px;font-size:17px;border-radius:14px}
+  .row:has(> #whenSeg){flex-direction:column;align-items:stretch}
+  .seg{display:flex}.seg button{flex:1;padding:9px}
+  #at,#by{max-width:none!important}
+  .thumbs{gap:8px}.th{width:calc((100% - 24px)/4);height:auto;aspect-ratio:1}
+  .drop{padding:18px 12px}
+  .item{gap:12px}
+  .row:has(> #reload){margin-bottom:12px!important}
+  #v-share .row .btn{flex:1}
+  .toasts{bottom:calc(84px + env(safe-area-inset-bottom));left:14px;right:14px;align-items:stretch}
+  .toast{max-width:none}
+  .lock{padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+  .lock .card{padding:30px 20px}
+  .lock .btn{min-height:50px;font-size:16px;border-radius:12px}
+}
+@media (display-mode:standalone){body{overscroll-behavior-y:none}}
 </style>
 </head>
 <body>
@@ -118,7 +165,7 @@ textarea.in{min-height:170px;resize:vertical;line-height:1.75}
 </div>
 
 <div id="app" hidden>
-  <header class="top"><div class="in">
+  <header class="top"><div class="hin">
     <div class="logo"><div class="mk" data-i="send"></div><div><b>ناشر فيسبوك</b><small>النسخة الأونلاين</small></div></div>
     <nav class="tabs">
       <button class="tab act" data-v="compose"><i data-i="edit"></i><span>منشور جديد</span></button>
@@ -130,6 +177,7 @@ textarea.in{min-height:170px;resize:vertical;line-height:1.75}
 
   <main class="wrap">
     <section class="view on" id="v-compose">
+      <div class="note info install" id="installTip" hidden><i data-i="phone"></i><div><b>ثبّته على الشاشة الرئيسية</b>اضغط زر المشاركة <svg class="ios-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> في Safari ← «إضافة إلى الشاشة الرئيسية». يفتح بعدها كتطبيق مستقل.</div><button class="x" id="installX" aria-label="إغلاق">✕</button></div>
       <h1>منشور جديد</h1><p class="sub">نص، أو نص مع صور، أو نص مع فيديو — على صفحتك أو حسابك أو مجموعاتك في فيسبوك.</p>
       <div class="grid">
         <div class="card">
@@ -195,7 +243,7 @@ alert:'<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17
 refresh:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
 copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',power:'<path d="M18.4 6.6a9 9 0 1 1-12.8 0"/><path d="M12 2v10"/>',
 clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
-video:'<rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3"/>',text:'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',users:'<circle cx="9" cy="8" r="4"/><path d="M1 21a8 8 0 0 1 16 0"/><path d="M17 4a4 4 0 0 1 0 8M23 21a8 8 0 0 0-5-7.4"/>',ext:'<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'};
+video:'<rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3"/>',text:'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',phone:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',users:'<circle cx="9" cy="8" r="4"/><path d="M1 21a8 8 0 0 1 16 0"/><path d="M17 4a4 4 0 0 1 0 8M23 21a8 8 0 0 0-5-7.4"/>',ext:'<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'};
 const icon = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||""}</svg>`;
 document.querySelectorAll("[data-i]").forEach(el => { el.innerHTML = icon(el.dataset.i); });
 const $ = id => document.getElementById(id);
@@ -261,9 +309,9 @@ $("keyGo").onclick = async () => {
 $("keyIn").onkeydown = e => { if (e.key === "Enter") $("keyGo").click(); };
 
 /* ---------- tabs & theme ---------- */
-function go(v){ document.querySelectorAll(".tab").forEach(t => t.classList.toggle("act", t.dataset.v === v)); document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v)); if (v === "history") loadHistory(); if (v === "share") $("linkBox").textContent = shareLink(); }
+function go(v){ window.scrollTo(0, 0); document.querySelectorAll(".tab").forEach(t => t.classList.toggle("act", t.dataset.v === v)); document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v)); if (v === "history") loadHistory(); if (v === "share") $("linkBox").textContent = shareLink(); }
 document.querySelectorAll(".tab").forEach(t => t.onclick = () => go(t.dataset.v));
-function setTheme(t){ document.documentElement.dataset.theme = t; $("themeBtn").innerHTML = icon(t==="dark"?"sun":"moon"); store.set("fbp_theme", t); }
+function setTheme(t){ document.documentElement.dataset.theme = t; document.querySelector('meta[name="theme-color"]').content = t === "dark" ? "#0b1120" : "#0f172a"; $("themeBtn").innerHTML = icon(t==="dark"?"sun":"moon"); store.set("fbp_theme", t); }
 $("themeBtn").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 setTheme(store.get("fbp_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
 
@@ -418,6 +466,11 @@ const shareLink = () => location.origin + location.pathname + "#k=" + KEY;
 $("linkBox").onclick = () => $("linkBox").classList.toggle("show");
 $("copyLink").onclick = async () => { try{ await navigator.clipboard.writeText(shareLink()); toast("تم نسخ الرابط", "ok"); }catch(e){ $("linkBox").classList.add("show"); toast("انسخه يدوياً", "bad"); } };
 $("logout").onclick = () => { store.set("fbp_key", null); KEY = null; showLock("تم الخروج من هذا الجهاز."); };
+
+/* ---------- install tip (iPhone Safari, not yet on the home screen) ---------- */
+const standalone = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+if (/iPhone|iPad|iPod/.test(navigator.userAgent) && !standalone && !store.get("fbp_install_x")) $("installTip").hidden = false;
+$("installX").onclick = () => { $("installTip").hidden = true; store.set("fbp_install_x", "1"); };
 
 /* ---------- start ---------- */
 const m = location.hash.match(/[#&]k=([^&]+)/);
