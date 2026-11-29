@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>ناشر فيسبوك</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231877f2'/%3E%3Cpath d='M25 7 14 18M25 7l-7 18-4-7-7-4z' fill='none' stroke='white' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fa;--panel:#fff;--panel2:#f8fafc;--ink:#0f172a;--ink2:#475569;--mute:#94a3b8;--line:#e5e9f0;
+  --brand:#1877f2;--brand2:#0b5fd6;--brand-soft:#e8f1fe;--ok:#16a34a;--ok-soft:#dcfce7;--warn:#d97706;--warn-soft:#fef3c7;--bad:#dc2626;--bad-soft:#fee2e2;
+  --r:14px;--sh:0 1px 2px rgba(15,23,42,.04),0 4px 16px rgba(15,23,42,.06)}
+:root[data-theme="dark"]{--bg:#0b1120;--panel:#111827;--panel2:#0f172a;--ink:#e5e7eb;--ink2:#a3adbd;--mute:#64748b;--line:#1f2937;
+  --brand-soft:#132a4d;--ok-soft:#0f2e1c;--warn-soft:#33240a;--bad-soft:#3a1212;--sh:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.65 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--brand)}
+svg{width:18px;height:18px;flex:none}
+.top{background:#0f172a;color:#fff;position:sticky;top:0;z-index:10}
+.top .in{max-width:1100px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;margin-inline-end:auto}
+.logo .mk{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#2d8cff,#1257c9);display:grid;place-items:center}
+.logo b{display:block;line-height:1.2}.logo small{color:#94a3b8;font-size:12px}
+.tabs{display:flex;gap:4px}
+.tab{border:0;background:none;color:#cbd5e1;padding:8px 14px;border-radius:9px;cursor:pointer;display:flex;gap:7px;align-items:center;font-weight:600}
+.tab:hover{background:#1e293b;color:#fff}.tab.act{background:var(--brand);color:#fff}
+.icobtn{border:0;background:#1e293b;color:#cbd5e1;width:36px;height:36px;border-radius:9px;cursor:pointer;display:grid;place-items:center}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+.view{display:none}.view.on{display:block;animation:fade .2s}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h1{font-size:22px;margin:0 0 4px}.sub{color:var(--ink2);margin:0 0 20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:20px}
+.card h3{margin:0 0 4px;font-size:16px;display:flex;gap:8px;align-items:center}
+.desc{color:var(--ink2);margin:0 0 16px;font-size:13.5px}
+.grid{display:grid;gap:16px;grid-template-columns:1.25fr 1fr}
+.fld{margin-bottom:15px}.fld>label{display:block;font-weight:600;margin-bottom:6px;font-size:13.5px}
+.hint{color:var(--mute);font-size:12.5px;margin-top:5px}
+.in{width:100%;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);outline:none}
+.in:focus{border-color:var(--brand);box-shadow:0 0 0 3px #1877f222;background:var(--panel)}
+textarea.in{min-height:170px;resize:vertical;line-height:1.75}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--mute)}.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}.btn.pri:hover{background:var(--brand2)}
+.btn.lg{padding:12px 26px;font-size:15.5px}.btn.sm{padding:6px 11px;font-size:13px}.btn.danger{color:var(--bad)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.spin{width:16px;height:16px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;user-select:none;background:var(--panel)}
+.chip.on{border-color:var(--brand);background:var(--brand-soft)}
+.chip .ck{width:18px;height:18px;border-radius:6px;border:1.5px solid var(--line);display:grid;place-items:center;color:#fff}
+.chip.on .ck{background:var(--brand);border-color:var(--brand)}.chip .ck svg{width:12px;height:12px;opacity:0}.chip.on .ck svg{opacity:1}
+.seg{display:inline-flex;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;padding:7px 16px;border-radius:8px;cursor:pointer;font-weight:600;color:var(--ink2)}
+.seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:20px;text-align:center;color:var(--ink2);cursor:pointer;background:var(--panel2)}
+.drop:hover,.drop.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.drop svg{width:28px;height:28px}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.th{position:relative;width:92px;height:92px;border-radius:10px;overflow:hidden;background:#000}
+.th img,.th video{width:100%;height:100%;object-fit:cover}
+.th button{position:absolute;top:5px;left:5px;width:24px;height:24px;border:0;border-radius:50%;background:#000b;color:#fff;cursor:pointer;display:grid;place-items:center}
+.th button svg{width:14px;height:14px}
+.count{color:var(--mute);font-size:12.5px;text-align:left;margin-top:4px}
+.fb{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.fb .hd{display:flex;gap:10px;align-items:center;padding:12px 14px}
+.fb .av{width:40px;height:40px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center}
+.fb .hd b{display:block;font-size:14px}.fb .hd small{color:var(--mute);font-size:12px}
+.fb .tx{padding:0 14px 12px;white-space:pre-wrap;word-wrap:break-word;min-height:22px}.fb .tx.ph{color:var(--mute)}
+.fb .md{display:grid;gap:2px}.fb .md img,.fb .md video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.fb .md.n1>*{max-height:380px}.fb .md.n2{grid-template-columns:1fr 1fr;height:220px}
+.fb .md.n3,.fb .md.n4{grid-template-columns:1fr 1fr;grid-template-rows:140px 140px}.fb .md.n3>:first-child{grid-row:span 2}
+.fb .bar{display:flex;justify-content:space-around;border-top:1px solid var(--line);margin:0 14px;padding:6px 0;color:var(--ink2);font-size:13px;font-weight:600}
+.steps{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.st{display:flex;gap:10px;align-items:center;padding:9px 13px;border-radius:10px;font-weight:500}
+.st.wait{background:var(--brand-soft);color:var(--brand)}.st.ok{background:var(--ok-soft);color:var(--ok)}.st.bad{background:var(--bad-soft);color:var(--bad)}.st.warn{background:var(--warn-soft);color:var(--warn)}
+.st a{margin-inline-start:auto;color:inherit;font-weight:600}
+.list{display:flex;flex-direction:column}
+.item{display:flex;gap:14px;padding:14px 2px;border-top:1px solid var(--line)}.item:first-child{border-top:0}
+.item .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none}
+.item .bd{flex:1;min-width:0}.item .bd p{margin:3px 0 0;color:var(--ink2);font-size:13.5px;white-space:pre-wrap;max-height:4.8em;overflow:hidden}
+.meta{color:var(--mute);font-size:12.5px;display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.res{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:600}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.bad{background:var(--bad-soft);color:var(--bad)}.pill.info{background:var(--brand-soft);color:var(--brand)}.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.c-blue{background:var(--brand-soft);color:var(--brand)}.c-green{background:var(--ok-soft);color:var(--ok)}.c-red{background:var(--bad-soft);color:var(--bad)}.c-amber{background:var(--warn-soft);color:var(--warn)}
+.empty{text-align:center;color:var(--mute);padding:30px 10px}
+.note{border-radius:12px;padding:12px 14px;font-size:13.5px;display:flex;gap:10px;align-items:flex-start}
+.note.info{background:var(--brand-soft)}.note.warn{background:var(--warn-soft)}
+.lock{min-height:100vh;display:grid;place-items:center;padding:16px}
+.lock .card{max-width:420px;width:100%;text-align:center;padding:32px 26px}
+.lock .mk{width:60px;height:60px;border-radius:16px;margin:0 auto 14px;background:linear-gradient(135deg,#2d8cff,#1257c9);display:grid;place-items:center;color:#fff}
+.lock .mk svg{width:30px;height:30px}
+.linkbox{direction:ltr;text-align:left;font-size:12.5px;word-break:break-all;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;filter:blur(4px);transition:.2s;cursor:pointer}
+.linkbox.show{filter:none}
+.toasts{position:fixed;bottom:18px;left:18px;right:18px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;z-index:50;pointer-events:none}
+.toast{background:var(--ink);color:var(--panel);padding:11px 16px;border-radius:10px;box-shadow:0 8px 24px #0003;display:flex;gap:9px;align-items:center;max-width:420px}
+.toast.bad{background:var(--bad);color:#fff}.toast.ok{background:#14532d;color:#fff}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.tab span{display:none}}
+</style>
+</head>
+<body>
+<div id="lock" class="lock" hidden>
+  <div class="card">
+    <div class="mk" data-i="lock"></div>
+    <h1>ناشر فيسبوك</h1>
+    <p class="sub" id="lockMsg">هذه صفحة خاصة. افتحها من الرابط الذي وصلك.</p>
+    <div class="fld" style="text-align:right"><label>أو أدخل مفتاح الدخول</label><input class="in" id="keyIn" type="password" style="direction:ltr" placeholder="github_pat_..."></div>
+    <button class="btn pri" id="keyGo" style="width:100%">دخول</button>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header class="top"><div class="in">
+    <div class="logo"><div class="mk" data-i="send"></div><div><b>ناشر فيسبوك</b><small>النسخة الأونلاين</small></div></div>
+    <nav class="tabs">
+      <button class="tab act" data-v="compose"><i data-i="edit"></i><span>منشور جديد</span></button>
+      <button class="tab" data-v="history"><i data-i="list"></i><span>السجل</span></button>
+      <button class="tab" data-v="share"><i data-i="link"></i><span>المشاركة</span></button>
+    </nav>
+    <button class="icobtn" id="themeBtn" title="الوضع الليلي"></button>
+  </div></header>
+
+  <main class="wrap">
+    <section class="view on" id="v-compose">
+      <h1>منشور جديد</h1><p class="sub">نص، أو نص مع صور، أو نص مع فيديو — يُنشر على صفحتك في فيسبوك.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="fld"><label>أين يُنشر؟</label><div class="chips" id="chips"><span class="spin"></span></div></div>
+          <div class="fld"><label for="text">النص</label><textarea class="in" id="text" placeholder="اكتب منشورك هنا..."></textarea><div class="count" id="count">0 حرف</div></div>
+          <div class="fld"><label>الوسائط <span style="color:var(--mute);font-weight:400">(اختياري)</span></label>
+            <div class="drop" id="drop"><div data-i="upload"></div><div><b>اختر صوراً أو فيديو</b> أو اسحبها هنا</div><small>حتى ١٠ صور، أو فيديو واحد (حتى ٩٥ ميغا للملف)</small></div>
+            <input type="file" id="file" accept="image/*,video/*" multiple hidden>
+            <div class="thumbs" id="thumbs"></div></div>
+          <div class="fld"><label>موعد النشر</label>
+            <div class="row"><div class="seg" id="whenSeg"><button class="on" data-w="now">الآن</button><button data-w="later">جدولة</button></div>
+              <input type="datetime-local" class="in" id="at" hidden style="max-width:250px"></div>
+            <div class="hint" id="whenHint"></div></div>
+          <div class="fld"><label for="by">اسمك <span style="color:var(--mute);font-weight:400">(اختياري — يظهر في السجل)</span></label><input class="in" id="by" style="max-width:280px"></div>
+          <button class="btn pri lg" id="go"><i data-i="send"></i><span>نشر الآن</span></button>
+          <div class="steps" id="steps"></div>
+        </div>
+        <div><div class="card">
+          <h3><i data-i="eye"></i>معاينة</h3><p class="desc">شكل تقريبي للمنشور.</p>
+          <div class="fb"><div class="hd"><div class="av" data-i="flag"></div><div><b id="pvName">اختر الصفحة</b><small id="pvWhen">الآن · 🌐</small></div></div>
+            <div class="tx ph" id="pvText">سيظهر نص منشورك هنا...</div><div class="md" id="pvMed"></div>
+            <div class="bar"><span>👍 أعجبني</span><span>💬 تعليق</span><span>↗ مشاركة</span></div></div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="view" id="v-history">
+      <div class="row" style="justify-content:space-between;margin-bottom:16px"><div><h1>السجل</h1><p class="sub" style="margin:0">آخر ما نُشر أو جُدول من هذا الموقع.</p></div>
+        <button class="btn" id="reload"><i data-i="refresh"></i>تحديث</button></div>
+      <div class="card"><div class="list" id="hist"></div></div>
+    </section>
+
+    <section class="view" id="v-share">
+      <h1>المشاركة</h1><p class="sub">من يملك هذا الرابط يستطيع النشر على الصفحة — أعطه لمن تثق به فقط.</p>
+      <div class="card" style="max-width:720px">
+        <h3><i data-i="link"></i>رابط الدخول</h3><p class="desc">اضغط على الرابط لإظهاره.</p>
+        <div class="linkbox" id="linkBox"></div>
+        <div class="row" style="margin-top:12px"><button class="btn pri" id="copyLink"><i data-i="copy"></i>نسخ الرابط</button>
+          <button class="btn danger" id="logout"><i data-i="power"></i>خروج من هذا الجهاز</button></div>
+        <div class="note warn" style="margin-top:18px"><i data-i="alert"></i><div><b>لإلغاء كل الروابط</b> (إذا وصل الرابط لشخص لا تريده): احذف المفتاح من GitHub ← Settings ← Developer settings ← Fine-grained tokens، ثم أنشئ مفتاحاً جديداً وأدخله هنا لتحصل على رابط جديد.</div></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+const OWNER = "trtaher70-oss", REPO = "fb-publisher", BRANCH = "main";
+const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
+const MAX_FILE = 95 * 1024 * 1024;
+
+const P = {send:'<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/>',edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',link:'<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
+moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>',eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>',
+flag:'<path d="M4 22V4"/><path d="M4 4h13l-2 4 2 4H4"/>',check:'<path d="M20 6 9 17l-5-5"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',
+alert:'<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
+refresh:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',power:'<path d="M18.4 6.6a9 9 0 1 1-12.8 0"/><path d="M12 2v10"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+video:'<rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3"/>',text:'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',ext:'<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'};
+const icon = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n]||""}</svg>`;
+document.querySelectorAll("[data-i]").forEach(el => { el.innerHTML = icon(el.dataset.i); });
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {get:k => { try{ return localStorage.getItem(k); }catch(e){ return null; } }, set:(k,v) => { try{ v===null ? localStorage.removeItem(k) : localStorage.setItem(k, v); }catch(e){} }};
+function toast(m, k=""){ const t = document.createElement("div"); t.className = "toast " + k; t.innerHTML = icon(k==="bad"?"alert":"check") + `<span>${esc(m)}</span>`; $("toasts").append(t); setTimeout(() => t.remove(), 4500); }
+const fmt = iso => iso ? new Date(iso).toLocaleString("ar", {dateStyle:"medium", timeStyle:"short"}) : "";
+
+/* ---------- key & GitHub API ---------- */
+let KEY = null, CONF = {targets:[]}, files = [], when = "now";
+async function gh(path, opt={}){
+  const r = await fetch(path.startsWith("http") ? path : API + path, {method:opt.method||"GET",
+    headers:{"Authorization":"Bearer " + KEY, "Accept":opt.raw ? "application/vnd.github.raw+json" : "application/vnd.github+json", "X-GitHub-Api-Version":"2022-11-28", ...(opt.body ? {"Content-Type":"application/json"} : {})},
+    body:opt.body ? JSON.stringify(opt.body) : undefined, cache:"no-store"});
+  if (!r.ok){ const e = new Error(r.status === 401 ? "المفتاح غير صالح أو أُلغي" : r.status === 403 ? "المفتاح لا يملك الصلاحية" : `GitHub ${r.status}`); e.status = r.status; e.body = await r.text().catch(() => ""); throw e; }
+  return opt.raw ? r.text() : r.status === 204 ? null : r.json();
+}
+async function unlock(k){
+  KEY = k;
+  try{ await gh(""); }catch(e){ KEY = null; store.set("fbp_key", null); showLock(e.status===401||e.status===404 ? "الرابط غير صالح أو أُلغي. اطلب رابطاً جديداً." : e.message); return false; }
+  store.set("fbp_key", k); $("lock").hidden = true; $("app").hidden = false; boot(); return true;
+}
+function showLock(msg){ $("app").hidden = true; $("lock").hidden = false; if (msg) $("lockMsg").textContent = msg; }
+$("keyGo").onclick = () => $("keyIn").value.trim() && unlock($("keyIn").value.trim());
+$("keyIn").onkeydown = e => { if (e.key === "Enter") $("keyGo").click(); };
+
+/* ---------- tabs & theme ---------- */
+function go(v){ document.querySelectorAll(".tab").forEach(t => t.classList.toggle("act", t.dataset.v === v)); document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v)); if (v === "history") loadHistory(); if (v === "share") $("linkBox").textContent = shareLink(); }
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => go(t.dataset.v));
+function setTheme(t){ document.documentElement.dataset.theme = t; $("themeBtn").innerHTML = icon(t==="dark"?"sun":"moon"); store.set("fbp_theme", t); }
+$("themeBtn").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+setTheme(store.get("fbp_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+
+/* ---------- compose ---------- */
+async function boot(){
+  $("by").value = store.get("fbp_by") || "";
+  try{ CONF = JSON.parse(await gh(`/contents/cloud/config.json?ref=${BRANCH}`, {raw:true})); }catch(e){ CONF = {targets:[]}; }
+  const pages = CONF.targets.filter(t => t.type === "page");
+  $("chips").innerHTML = pages.length ? pages.map((t, i) => `<label class="chip ${pages.length===1?"on":""}" data-n="${esc(t.name)}"><span class="ck">${icon("check")}</span>${icon("flag")}<b>${esc(t.name)}</b></label>`).join("")
+    : `<div class="note warn">${icon("alert")}<div>لا توجد صفحات مربوطة بعد. اطلب من صاحب النظام ربط الصفحة.</div></div>`;
+  $("chips").querySelectorAll(".chip").forEach(c => c.onclick = e => { e.preventDefault(); c.classList.toggle("on"); preview(); });
+  preview();
+}
+const selected = () => [...document.querySelectorAll("#chips .chip.on")].map(c => c.dataset.n);
+$("text").oninput = () => { $("count").textContent = $("text").value.length.toLocaleString("ar") + " حرف"; preview(); store.set("fbp_draft", $("text").value); };
+$("by").onchange = () => store.set("fbp_by", $("by").value.trim());
+function addFiles(list){
+  for (const f of list){
+    if (!/^(image|video)\//.test(f.type)){ toast(`«${f.name}» ليس صورة أو فيديو`, "bad"); continue; }
+    if (f.size > MAX_FILE){ toast(`«${f.name}» أكبر من ٩٥ ميغا`, "bad"); continue; }
+    if (f.type.startsWith("video/")) files = []; else files = files.filter(x => !x.type.startsWith("video/"));
+    f._url = URL.createObjectURL(f); files.push(f);
+  }
+  if (!files.some(f => f.type.startsWith("video/")) && files.length > 10){ toast("الحد الأقصى ١٠ صور", "bad"); files = files.slice(0, 10); }
+  renderFiles();
+}
+function renderFiles(){
+  $("thumbs").innerHTML = files.map((f, i) => `<div class="th">${f.type.startsWith("video/") ? `<video src="${f._url}" muted></video>` : `<img src="${f._url}">`}<button data-rm="${i}">${icon("x")}</button></div>`).join("");
+  $("thumbs").querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { files.splice(+b.dataset.rm, 1); renderFiles(); });
+  preview();
+}
+$("drop").onclick = () => $("file").click();
+$("file").onchange = e => { addFiles(e.target.files); e.target.value = ""; };
+$("drop").ondragover = e => { e.preventDefault(); $("drop").classList.add("on"); };
+$("drop").ondragleave = () => $("drop").classList.remove("on");
+$("drop").ondrop = e => { e.preventDefault(); $("drop").classList.remove("on"); addFiles(e.dataTransfer.files); };
+$("whenSeg").querySelectorAll("button").forEach(b => b.onclick = () => {
+  when = b.dataset.w; $("whenSeg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  $("at").hidden = when !== "later";
+  if (when === "later" && !$("at").value){ const d = new Date(Date.now() + 3600e3); d.setSeconds(0, 0); $("at").value = new Date(d - d.getTimezoneOffset()*6e4).toISOString().slice(0, 16); }
+  $("go").querySelector("span").textContent = when === "later" ? "جدولة" : "نشر الآن";
+  $("whenHint").textContent = when === "later" ? "تحفظه فيسبوك وتنشره في موعده — من ١٥ دقيقة حتى ٢٩ يوماً. لا يلزم بقاء أي جهاز شغّالاً." : "";
+  preview();
+});
+$("at").oninput = preview;
+let mediaKey = "";
+function preview(){
+  const sel = selected();
+  $("pvName").textContent = sel.length ? sel[0] + (sel.length > 1 ? ` (+${sel.length-1})` : "") : "اختر الصفحة";
+  $("pvWhen").textContent = (when === "later" && $("at").value ? fmt($("at").value) : "الآن") + " · 🌐";
+  const t = $("text").value; $("pvText").textContent = t || "سيظهر نص منشورك هنا..."; $("pvText").classList.toggle("ph", !t);
+  const k = files.map(f => f._url).join("|"); if (k === mediaKey) return; mediaKey = k;
+  const m = $("pvMed"), n = files.length; m.className = "md" + (n ? " n" + Math.min(n, 4) : "");
+  m.innerHTML = files.slice(0, 4).map(f => f.type.startsWith("video/") ? `<video src="${f._url}" controls muted></video>` : `<img src="${f._url}">`).join("");
+}
+const b64 = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(f); });
+const utf8b64 = s => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+function steps(list){ $("steps").innerHTML = list.map(s => `<div class="st ${s[0]}">${s[0]==="wait"?'<span class="spin"></span>':icon(s[0]==="ok"?"check":"alert")}<span>${s[1]}</span>${s[2]?`<a href="${esc(s[2])}" target="_blank">فتح ←</a>`:""}</div>`).join(""); }
+
+$("go").onclick = async () => {
+  const targets = selected(), text = $("text").value.trim();
+  if (!targets.length) return toast("اختر الصفحة", "bad");
+  if (!text && !files.length) return toast("اكتب نصاً أو أرفق صورة أو فيديو", "bad");
+  let at = "";
+  if (when === "later"){
+    const d = new Date($("at").value), mins = (d - Date.now()) / 6e4;
+    if (!(mins >= 15 && mins <= 29 * 1440)) return toast("اختر موعداً بعد ١٥ دقيقة على الأقل وخلال ٢٩ يوماً", "bad");
+    at = d.toISOString();
+  }
+  const btn = $("go"); btn.disabled = true;
+  const id = new Date().toISOString().replace(/\D/g, "").slice(0, 14) + "-" + Math.random().toString(16).slice(2, 6);
+  try{
+    const names = files.map((f, i) => `${i+1}.${(f.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "")}`);
+    const entries = [];
+    for (let i = 0; i < files.length; i++){
+      steps([["wait", `رفع الملف ${i+1} من ${files.length}…`]]);
+      const blob = await gh("/git/blobs", {method:"POST", body:{content:await b64(files[i]), encoding:"base64"}});
+      entries.push({path:`cloud/queue/${id}/${names[i]}`, mode:"100644", type:"blob", sha:blob.sha});
+    }
+    const post = {id, targets, text, files:names, at, by:$("by").value.trim(), created:new Date().toISOString()};
+    const pj = await gh("/git/blobs", {method:"POST", body:{content:utf8b64(JSON.stringify(post, null, 1)), encoding:"base64"}});
+    entries.push({path:`cloud/queue/${id}/post.json`, mode:"100644", type:"blob", sha:pj.sha});
+    steps([["wait", "إرسال المنشور…"]]);
+    let sha = null;
+    for (let tries = 0; tries < 4 && !sha; tries++){
+      const ref = await gh(`/git/ref/heads/${BRANCH}`), base = ref.object.sha;
+      const baseTree = (await gh(`/git/commits/${base}`)).tree.sha;
+      const tree = await gh("/git/trees", {method:"POST", body:{base_tree:baseTree, tree:entries}});
+      const c = await gh("/git/commits", {method:"POST", body:{message:`post ${id}`, tree:tree.sha, parents:[base]}});
+      try{ await gh(`/git/refs/heads/${BRANCH}`, {method:"PATCH", body:{sha:c.sha}}); sha = c.sha; }catch(e){ if (e.status !== 422) throw e; }
+    }
+    if (!sha) throw new Error("تعذّر الإرسال، حاول مرة أخرى");
+    store.set("fbp_draft", null); $("text").value = ""; files = []; renderFiles(); $("text").oninput();
+    await follow(id, sha);
+  }catch(e){ steps([["bad", "فشل: " + esc(e.message)]]); }
+  btn.disabled = false;
+};
+
+async function follow(id, sha){
+  steps([["ok", "وصل المنشور"], ["wait", "جارٍ النشر على فيسبوك… (عادةً أقل من دقيقة)"]]);
+  const t0 = Date.now();
+  while (Date.now() - t0 < 12 * 60e3){
+    await new Promise(r => setTimeout(r, 6000));
+    const h = await loadHistoryData().catch(() => []);
+    const e = h.find(x => x.id === id);
+    if (e){
+      steps(e.results.map(r => r.ok ? ["ok", esc(r.target) + ": " + (r.scheduled ? "جُدول لـ " + esc(fmt(r.scheduled)) : "تم النشر"), r.url] : ["bad", esc(r.target) + ": " + esc(r.error)]));
+      toast(e.results.every(r => r.ok) ? "تم بنجاح" : "حدثت مشكلة", e.results.every(r => r.ok) ? "ok" : "bad");
+      return;
+    }
+    try{
+      const runs = await gh(`/actions/runs?head_sha=${sha}&per_page=1`);
+      const run = runs.workflow_runs && runs.workflow_runs[0];
+      if (run && run.status === "completed" && run.conclusion !== "success"){ steps([["bad", "تعطّل النشر في الخادم — راجع صاحب النظام", run.html_url]]); return; }
+    }catch(e){}
+  }
+  steps([["warn", "يأخذ وقتاً أطول من المعتاد — راجع «السجل» بعد قليل"]]);
+}
+
+/* ---------- history ---------- */
+async function loadHistoryData(){ return JSON.parse(await gh(`/contents/cloud/history.json?ref=${BRANCH}&t=${Date.now()}`, {raw:true})); }
+async function loadHistory(){
+  $("hist").innerHTML = `<div class="empty"><span class="spin" style="display:inline-block"></span></div>`;
+  let pending = [], h = [];
+  try{ h = await loadHistoryData(); }catch(e){}
+  try{ pending = (await gh(`/contents/cloud/queue?ref=${BRANCH}`)).filter(x => x.type === "dir").map(x => x.name); }catch(e){}
+  const pend = pending.map(p => `<div class="item"><div class="ic c-amber"><span class="spin"></span></div><div class="bd"><b>قيد النشر…</b><div class="meta"><span>${esc(p)}</span></div></div></div>`).join("");
+  $("hist").innerHTML = pend + h.slice(0, 60).map(e => {
+    const ok = e.results.every(r => r.ok), sched = e.results.some(r => r.scheduled);
+    return `<div class="item"><div class="ic ${ok?(sched?"c-blue":"c-green"):"c-red"}">${icon(e.kind==="video"?"video":e.kind==="image"?"image":"text")}</div>
+      <div class="bd"><p style="color:var(--ink);margin:0">${esc(e.text) || "<i>بدون نص</i>"}</p>
+      <div class="meta"><span>${esc(fmt(e.when))}</span>${e.by?`<span>بواسطة ${esc(e.by)}</span>`:""}${e.files.length?`<span>${e.kind==="video"?"فيديو":e.files.length+" صورة"}</span>`:""}</div>
+      <div class="res">${e.results.map(r => r.ok ? `<span class="pill ${r.scheduled?"info":"ok"}">${esc(r.target)}${r.scheduled?" · مجدول "+esc(fmt(r.scheduled)):""}</span>${r.url?`<a href="${esc(r.url)}" target="_blank" class="btn sm">${icon("ext")}فتح</a>`:""}`
+        : `<span class="pill bad">${esc(r.target)}</span><span style="color:var(--bad);font-size:13px">${esc(r.error)}</span>`).join("")}</div></div></div>`;
+  }).join("") || (pend ? "" : `<div class="empty">لم يُنشر شيء بعد.</div>`);
+}
+$("reload").onclick = loadHistory;
+
+/* ---------- share ---------- */
+const shareLink = () => location.origin + location.pathname + "#k=" + KEY;
+$("linkBox").onclick = () => $("linkBox").classList.toggle("show");
+$("copyLink").onclick = async () => { try{ await navigator.clipboard.writeText(shareLink()); toast("تم نسخ الرابط", "ok"); }catch(e){ $("linkBox").classList.add("show"); toast("انسخه يدوياً", "bad"); } };
+$("logout").onclick = () => { store.set("fbp_key", null); KEY = null; showLock("تم الخروج من هذا الجهاز."); };
+
+/* ---------- start ---------- */
+const m = location.hash.match(/[#&]k=([^&]+)/);
+if (m){ history.replaceState(null, "", location.pathname); unlock(decodeURIComponent(m[1])); }
+else if (store.get("fbp_key")) unlock(store.get("fbp_key"));
+else showLock();
+const d = store.get("fbp_draft"); if (d){ $("text").value = d; $("count").textContent = d.length.toLocaleString("ar") + " حرف"; }
+</script>
+</body>
+</html>
