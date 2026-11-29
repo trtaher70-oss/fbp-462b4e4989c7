@@ -112,6 +112,7 @@ textarea.in{min-height:170px;resize:vertical;line-height:1.75}
     <p class="sub" id="lockMsg">هذه صفحة خاصة. افتحها من الرابط الذي وصلك.</p>
     <div class="fld" style="text-align:right"><label>أو أدخل مفتاح الدخول</label><input class="in" id="keyIn" type="password" style="direction:ltr" placeholder="github_pat_..."></div>
     <button class="btn pri" id="keyGo" style="width:100%">دخول</button>
+    <div id="lockErr" class="st bad" hidden style="margin-top:14px;text-align:right"></div>
   </div>
 </div>
 
@@ -200,25 +201,42 @@ const fmt = iso => iso ? new Date(iso).toLocaleString("ar", {dateStyle:"medium",
 /* ---------- key & GitHub API ---------- */
 let KEY = null, CONF = {targets:[]}, files = [], when = "now";
 async function gh(path, opt={}){
-  const r = await fetch(path.startsWith("http") ? path : API + path, {method:opt.method||"GET",
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), opt.timeout || 60000);
+  let r;
+  try{ r = await fetch(path.startsWith("http") ? path : API + path, {method:opt.method||"GET",
     headers:{"Authorization":"Bearer " + KEY, "Accept":opt.raw ? "application/vnd.github.raw+json" : "application/vnd.github+json", "X-GitHub-Api-Version":"2022-11-28", ...(opt.body ? {"Content-Type":"application/json"} : {})},
-    body:opt.body ? JSON.stringify(opt.body) : undefined, cache:"no-store"});
+    body:opt.body ? JSON.stringify(opt.body) : undefined, cache:"no-store", signal:ctl.signal}); }
+  catch(e){ const x = new Error(e.name === "AbortError" ? "انتهت المهلة — GitHub لا يرد" : "تعذّر الاتصال بـ GitHub: " + e.message); x.status = 0; throw x; }
+  finally{ clearTimeout(timer); }
   if (!r.ok){ const e = new Error(r.status === 401 ? "المفتاح غير صالح أو أُلغي" : r.status === 403 ? "المفتاح لا يملك الصلاحية" : `GitHub ${r.status}`); e.status = r.status; e.body = await r.text().catch(() => ""); throw e; }
   return opt.raw ? r.text() : r.status === 204 ? null : r.json();
 }
+const cleanKey = k => String(k || "").replace(/[^\x21-\x7E]/g, "");  // drop spaces / invisible RTL marks from copy-paste
 async function unlock(k){
+  k = cleanKey(k);
+  if (!k) return showLock("", "الصق المفتاح أولاً.");
+  if (!/^(github_pat_|ghp_)/.test(k)) return showLock("", "هذا ليس مفتاح GitHub — يجب أن يبدأ بـ github_pat_");
   KEY = k;
-  try{ await gh(""); }catch(e){
+  try{ await gh("", {timeout:20000}); }catch(e){
     KEY = null; store.set("fbp_key", null);
-    showLock(e.status === 401 ? "المفتاح غير صحيح أو منتهي أو محذوف (401). تأكد أنك نسخته كاملاً، يبدأ بـ github_pat_"
-      : e.status === 404 ? `المفتاح صحيح لكنه لا يصل للمستودع ${REPO} (404). عند إنشائه اختر Repository access ← Only select repositories ← ${REPO}`
-      : e.status ? `رفض GitHub الدخول (${e.status}).` : "تعذّر الاتصال بـ GitHub — تحقق من الإنترنت.");
+    showLock("", e.status === 401 ? "المفتاح غير صحيح أو منتهي أو محذوف (401). تأكد أنك نسخته كاملاً."
+      : e.status === 404 ? `المفتاح صحيح لكنه لا يصل للمستودع ${REPO} (404). في GitHub افتح المفتاح ← Repository access ← Only select repositories ← ${REPO}`
+      : e.status ? `رفض GitHub الدخول (${e.status}).` : e.message);
     return false;
   }
   store.set("fbp_key", k); $("lock").hidden = true; $("app").hidden = false; boot(); return true;
 }
-function showLock(msg){ $("app").hidden = true; $("lock").hidden = false; if (msg) $("lockMsg").textContent = msg; }
-$("keyGo").onclick = () => $("keyIn").value.trim() && unlock($("keyIn").value.trim());
+function showLock(msg, err){
+  $("app").hidden = true; $("lock").hidden = false;
+  if (msg) $("lockMsg").textContent = msg;
+  $("lockErr").hidden = !err; $("lockErr").innerHTML = err ? icon("alert") + `<span>${esc(err)}</span>` : "";
+  return false;
+}
+$("keyGo").onclick = async () => {
+  const b = $("keyGo"); b.disabled = true; b.innerHTML = '<span class="spin"></span> جارٍ التحقق…'; $("lockErr").hidden = true;
+  try{ await unlock($("keyIn").value); }
+  finally{ b.disabled = false; b.textContent = "دخول"; }
+};
 $("keyIn").onkeydown = e => { if (e.key === "Enter") $("keyGo").click(); };
 
 /* ---------- tabs & theme ---------- */
