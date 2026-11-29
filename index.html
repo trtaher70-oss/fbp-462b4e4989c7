@@ -208,7 +208,13 @@ async function gh(path, opt={}){
 }
 async function unlock(k){
   KEY = k;
-  try{ await gh(""); }catch(e){ KEY = null; store.set("fbp_key", null); showLock(e.status===401||e.status===404 ? "الرابط غير صالح أو أُلغي. اطلب رابطاً جديداً." : e.message); return false; }
+  try{ await gh(""); }catch(e){
+    KEY = null; store.set("fbp_key", null);
+    showLock(e.status === 401 ? "المفتاح غير صحيح أو منتهي أو محذوف (401). تأكد أنك نسخته كاملاً، يبدأ بـ github_pat_"
+      : e.status === 404 ? `المفتاح صحيح لكنه لا يصل للمستودع ${REPO} (404). عند إنشائه اختر Repository access ← Only select repositories ← ${REPO}`
+      : e.status ? `رفض GitHub الدخول (${e.status}).` : "تعذّر الاتصال بـ GitHub — تحقق من الإنترنت.");
+    return false;
+  }
   store.set("fbp_key", k); $("lock").hidden = true; $("app").hidden = false; boot(); return true;
 }
 function showLock(msg){ $("app").hidden = true; $("lock").hidden = false; if (msg) $("lockMsg").textContent = msg; }
