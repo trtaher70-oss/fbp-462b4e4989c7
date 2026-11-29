@@ -110,8 +110,8 @@ textarea.in{min-height:170px;resize:vertical;line-height:1.75}
   <div class="card">
     <div class="mk" data-i="lock"></div>
     <h1>ناشر فيسبوك</h1>
-    <p class="sub" id="lockMsg">هذه صفحة خاصة. افتحها من الرابط الذي وصلك.</p>
-    <div class="fld" style="text-align:right"><label>أو أدخل مفتاح الدخول</label><input class="in" id="keyIn" type="password" style="direction:ltr" placeholder="github_pat_..."></div>
+    <p class="sub" id="lockMsg">صفحة خاصة — أدخل كلمة السر.</p>
+    <div class="fld" style="text-align:right"><label>كلمة السر</label><input class="in" id="keyIn" type="password" autocomplete="current-password" placeholder="••••••••"></div>
     <button class="btn pri" id="keyGo" style="width:100%">دخول</button>
     <div id="lockErr" class="st bad" hidden style="margin-top:14px;text-align:right"></div>
   </div>
@@ -163,7 +163,7 @@ textarea.in{min-height:170px;resize:vertical;line-height:1.75}
     </section>
 
     <section class="view" id="v-share">
-      <h1>المشاركة</h1><p class="sub">من يملك هذا الرابط يستطيع النشر على كل الأماكن هنا (الصفحة والحساب والمجموعات) — أعطه لمن تثق به فقط.</p>
+      <h1>المشاركة</h1><p class="sub">للدخول من جهاز آخر: افتح عنوان الموقع وأدخل كلمة السر. أو استعمل الرابط الخاص أدناه (يدخل بلا كلمة سر) — أعطه لمن تثق به فقط.</p>
       <div class="card" style="max-width:720px">
         <h3><i data-i="link"></i>رابط الدخول</h3><p class="desc">اضغط على الرابط لإظهاره.</p>
         <div class="linkbox" id="linkBox"></div>
@@ -218,9 +218,24 @@ async function gh(path, opt={}){
   return opt.raw ? r.text() : r.status === 204 ? null : r.json();
 }
 const cleanKey = k => String(k || "").replace(/[^\x21-\x7E]/g, "");  // drop spaces / invisible RTL marks from copy-paste
+async function openVault(pw){
+  let v;
+  try{ const r = await fetch("vault.json?t=" + Date.now(), {cache:"no-store"}); if (!r.ok) throw 0; v = await r.json(); }
+  catch(e){ throw new Error("لم تُعيَّن كلمة سر لهذا الموقع بعد — عيّنها من البرنامج (النسخة الأونلاين ← الخطوة ٣)، أو ادخل بالرابط الخاص."); }
+  const u8 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw.trim()), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({name:"PBKDF2", hash:"SHA-256", salt:u8(v.salt), iterations:v.iter}, base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+  try{ return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM", iv:u8(v.iv)}, key, u8(v.ct))); }
+  catch(e){ throw new Error("كلمة السر غير صحيحة."); }
+}
 async function unlock(k){
+  const raw = String(k || "").trim();
+  if (!raw) return showLock("", "أدخل كلمة السر.");
+  if (!/^(github_pat_|ghp_)/.test(cleanKey(raw))){
+    if (!window.crypto || !crypto.subtle) return showLock("", "المتصفح لا يدعم التشفير — حدّثه أو جرّب متصفحاً آخر.");
+    try{ k = await openVault(raw); }catch(e){ return showLock("", e.message); }
+  }
   k = cleanKey(k);
-  if (!k) return showLock("", "الصق المفتاح أولاً.");
   if (!/^(github_pat_|ghp_)/.test(k)) return showLock("", "هذا ليس مفتاح GitHub — يجب أن يبدأ بـ github_pat_");
   KEY = k;
   try{ await gh("", {timeout:20000}); }catch(e){
